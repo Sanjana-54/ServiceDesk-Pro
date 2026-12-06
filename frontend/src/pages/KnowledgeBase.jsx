@@ -95,128 +95,9 @@ export default function KnowledgeBase() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb]">
 
-      <div className="flex min-h-screen">
-
-        {/* SIDEBAR */}
-        <aside className="hidden w-[270px] flex-col border-r border-slate-200 bg-white lg:flex">
-
-          <div className="border-b border-slate-200 px-6 py-6">
-
-            <div className="flex items-center gap-3">
-
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#182653] to-[#ff5d73] text-lg font-bold text-white shadow-md">
-                SD
-              </div>
-
-              <div>
-                <h1 className="text-lg font-bold text-[#101b3d]">
-                  ServiceDesk Pro
-                </h1>
-
-                <p className="text-xs text-slate-500">
-                  IT Service Management
-                </p>
-              </div>
-
-            </div>
-
-          </div>
-
-          <div className="flex-1 px-4 py-7">
-
-            <p className="px-3 text-xs font-bold tracking-[0.18em] text-slate-400">
-              MANAGEMENT
-            </p>
-
-            <nav className="mt-4 space-y-2">
-
-              <SidebarItem
-                icon="▣"
-                label="Dashboard"
-                onClick={() => navigate("/manager")}
-              />
-
-              <SidebarItem
-                icon="▥"
-                label="Ticket Management"
-                onClick={() =>
-                  navigate("/ticket-management")
-                }
-              />
-
-              <SidebarItem
-                icon="♙"
-                label="Technicians"
-                onClick={() =>
-                  navigate("/technician-management")
-                }
-              />
-
-              <SidebarItem
-                icon="◷"
-                label="SLA Monitoring"
-                onClick={() =>
-                  navigate("/sla-monitor")
-                }
-              />
-
-              <SidebarItem
-                icon="▤"
-                label="Reports"
-                onClick={() =>
-                  navigate("/reports")
-                }
-              />
-
-              <SidebarItem
-                active
-                icon="?"
-                label="Knowledge Base"
-              />
-
-            </nav>
-
-          </div>
-
-          <div className="border-t border-slate-200 p-4">
-
-            <div className="rounded-xl bg-slate-50 p-3">
-
-              <div className="flex items-center gap-3">
-
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#182653] to-[#ff5d73] text-sm font-bold text-white">
-                  {getInitial()}
-                </div>
-
-                <div className="min-w-0">
-
-                  <p className="truncate text-sm font-semibold text-[#101b3d]">
-                    {user.name || "IT Manager"}
-                  </p>
-
-                  <p className="text-xs text-slate-500">
-                    IT Manager
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <button
-              onClick={logout}
-              className="mt-3 w-full rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Logout
-            </button>
-
-          </div>
-
-        </aside>
-
+    <div className="min-h-screen bg-[#f5f7fb] text-[#172033]">
+       
         {/* MAIN */}
         <main className="min-w-0 flex-1">
 
@@ -251,13 +132,27 @@ export default function KnowledgeBase() {
 
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#182653] to-[#ff5d73] text-sm font-bold text-white">
                 {getInitial()}
+                              <button
+                onClick={() => {
+                  const role = user.role;
+
+                  if (role === "Employee") navigate("/employee");
+                  else if (role === "Technician") navigate("/technician");
+                  else if (role === "IT Manager") navigate("/manager");
+                  else if (role === "System Admin") navigate("/admin");
+                  else if (role === "Asset Manager") navigate("/asset-manager");
+                }}
+                className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] shadow-sm transition hover:bg-slate-50"
+              >
+                ← Dashboard
+              </button>
               </div>
 
             </div>
 
           </header>
 
-          <div className="p-6 lg:p-10">
+          <div className="mx-auto max-w-[1500px] px-6 py-8">
 
             <div className="mx-auto max-w-7xl">
 
@@ -497,16 +392,10 @@ export default function KnowledgeBase() {
         </main>
 
       </div>
-    </div>
   );
 }
 
-function SidebarItem({
-  label,
-  icon,
-  active,
-  onClick,
-}) {
+ {
   return (
     <button
       onClick={onClick}
