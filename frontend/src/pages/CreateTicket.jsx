@@ -381,7 +381,7 @@ function CreateTicket() {
 
             {/* FORM HEADER */}
 
-            <div className="bg-gradient-to-r from-[#172554] to-[#243b76] px-7 py-6 text-white">
+            <div className="bg-gradient-to-r from-[#172554] to-[#ef5b73] px-7 py-6 text-white">
 
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/65">
                 New Request
