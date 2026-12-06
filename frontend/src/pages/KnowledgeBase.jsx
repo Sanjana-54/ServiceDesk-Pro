@@ -132,20 +132,7 @@ export default function KnowledgeBase() {
 
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#182653] to-[#ff5d73] text-sm font-bold text-white">
                 {getInitial()}
-                              <button
-                onClick={() => {
-                  const role = user.role;
-
-                  if (role === "Employee") navigate("/employee");
-                  else if (role === "Technician") navigate("/technician");
-                  else if (role === "IT Manager") navigate("/manager");
-                  else if (role === "System Admin") navigate("/admin");
-                  else if (role === "Asset Manager") navigate("/asset-manager");
-                }}
-                className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] shadow-sm transition hover:bg-slate-50"
-              >
-                ← Dashboard
-              </button>
+                              
               </div>
 
             </div>
