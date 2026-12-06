@@ -47,100 +47,9 @@ export default function AuditLogs() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f7fb]">
-      <div className="flex min-h-screen">
+   <div className="min-h-screen bg-[#f5f7fb] text-[#172033]">
 
-        <aside className="hidden w-[270px] flex-col border-r border-slate-200 bg-white lg:flex">
-
-          <div className="border-b border-slate-200 px-6 py-6">
-            <div className="flex items-center gap-3">
-
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#182653] to-[#ff5d73] font-bold text-white shadow-md">
-                SD
-              </div>
-
-              <div>
-                <h1 className="font-bold text-[#101b3d]">
-                  ServiceDesk Pro
-                </h1>
-
-                <p className="text-xs text-slate-500">
-                  IT Service Management
-                </p>
-              </div>
-
-            </div>
-          </div>
-
-          <div className="flex-1 px-4 py-7">
-
-            <p className="px-3 text-xs font-bold tracking-[0.18em] text-slate-400">
-              ADMINISTRATION
-            </p>
-
-            <nav className="mt-4 space-y-2">
-
-              <NavItem
-                label="Dashboard"
-                icon="▣"
-                onClick={() => navigate("/admin")}
-              />
-
-              <NavItem
-                label="Users"
-                icon="♙"
-                onClick={() => navigate("/admin/users")}
-              />
-
-              <NavItem
-                label="Tickets"
-                icon="▣"
-                onClick={() => navigate("/admin/tickets")}
-              />
-
-              <NavItem
-                label="SLA Monitoring"
-                icon="◷"
-                onClick={() => navigate("/sla-monitor")}
-              />
-
-              <NavItem
-                active
-                label="Audit Logs"
-                icon="◈"
-              />
-
-              <NavItem
-                label="Knowledge Base"
-                icon="?"
-                onClick={() => navigate("/knowledge/manage")}
-              />
-
-            </nav>
-          </div>
-
-          <div className="border-t border-slate-200 p-4">
-
-            <div className="rounded-xl bg-slate-50 p-3">
-              <p className="text-sm font-semibold text-[#101b3d]">
-                {user.name || "System Admin"}
-              </p>
-
-              <p className="text-xs text-slate-500">
-                System Admin
-              </p>
-            </div>
-
-            <button
-              onClick={logout}
-              className="mt-3 w-full rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Logout
-            </button>
-
-          </div>
-        </aside>
-
+  
         <main className="min-w-0 flex-1">
 
           <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-5 lg:px-10">
@@ -156,15 +65,15 @@ export default function AuditLogs() {
             </div>
 
             <button
-              onClick={logout}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              Logout
-            </button>
+  onClick={() => navigate("/admin")}
+  className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] shadow-sm transition hover:bg-slate-50"
+>
+  ← Dashboard
+</button>
 
           </header>
 
-          <div className="p-6 lg:p-10">
+          <div className="mx-auto max-w-[1500px] px-6 py-8">
 
             <section>
               <p className="text-sm font-semibold text-[#ff5d73]">
@@ -301,7 +210,7 @@ export default function AuditLogs() {
           </div>
         </main>
       </div>
-    </div>
+
   );
 }
 
