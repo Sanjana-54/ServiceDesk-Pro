@@ -144,7 +144,7 @@ export default function KnowledgeBase() {
 
     navigate(dashboardRoutes[user.role] || "/");
   }}
-  className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] shadow-sm transition hover:bg-slate-50"
+  className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#172033] shadow-sm transition hover:bg-slate-50 sm:px-4 sm:text-sm"
 >
   ← Dashboard
 </button>         
