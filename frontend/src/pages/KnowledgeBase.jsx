@@ -121,18 +121,33 @@ export default function KnowledgeBase() {
               <div className="hidden text-right sm:block">
 
                 <p className="text-sm font-semibold text-[#101b3d]">
-                  {user.name || "IT Manager"}
+                  {user.name || "User"}
                 </p>
 
                 <p className="text-xs text-slate-500">
-                  IT Manager
+                    {user.role || "User"}
                 </p>
 
               </div>
 
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#182653] to-[#ff5d73] text-sm font-bold text-white">
                 {getInitial()}
-                              
+                     <button
+  onClick={() => {
+    const dashboardRoutes = {
+      Employee: "/employee",
+      Technician: "/technician",
+      "IT Manager": "/manager",
+      "System Admin": "/admin",
+      "Asset Manager": "/asset-manager",
+    };
+
+    navigate(dashboardRoutes[user.role] || "/");
+  }}
+  className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#172033] shadow-sm transition hover:bg-slate-50"
+>
+  ← Dashboard
+</button>         
               </div>
 
             </div>
@@ -382,25 +397,4 @@ export default function KnowledgeBase() {
   );
 }
 
- {
-  return (
-    <button
-      onClick={onClick}
-      className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold ${
-        active
-          ? "bg-[#243d7d] text-white shadow-md"
-          : "text-slate-600 hover:bg-slate-50"
-      }`}
-    >
-      <span
-        className={`flex h-8 w-8 items-center justify-center rounded-lg ${
-          active ? "bg-white/10" : "bg-slate-100"
-        }`}
-      >
-        {icon}
-      </span>
-
-      {label}
-    </button>
-  );
-}
+ 
